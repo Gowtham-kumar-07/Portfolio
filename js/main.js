@@ -30,6 +30,14 @@ function renderSections(data) {
         '</div>'+
         '<div class="work-grid">';
     sec.videos.forEach(function(v) {
+
+      if (sec.videos.length === 0) {
+       html +=
+       '<div class="work-empty">' +
+       'No videos yet' +
+       '</div>';
+      }
+   
       var grad = nextGrad();
       var inner = v.url ? Embed.html(v.url) : placeholder(grad);
       html += '<div class="work-card fade-in">'+
@@ -69,18 +77,99 @@ function renderCalendly(data) {
   });
 }
 
+/*
 function render() {
   var data = Store.load();
   renderHero(data);
   renderSections(data);
   renderCalendly(data);
+}*/
+
+//NEW UPLAOD COMMENT SUPABASE
+async function render() {
+
+  const sectionResult =
+    await supabaseClient
+      .from('portfolio_sections')
+      .select('*');
+
+  const videoResult =
+    await supabaseClient
+      .from('portfolio_videos')
+      .select('*');
+
+  const settingsResult =
+  await supabaseClient
+    .from('portfolio_settings')
+    .select('*');
+
+  if (sectionResult.error) {
+    console.error(sectionResult.error);
+    return;
+  }
+
+  if (videoResult.error) {
+    console.error(videoResult.error);
+    return;
+  }
+
+  const data = {
+    hero: '',
+    calendly: '',
+    sections: []
+  };
+
+  sectionResult.data.forEach(function(sec) {
+
+    data.sections.push({
+      id: sec.id,
+      label: sec.name,
+      videos: []
+    });
+
+  });
+
+  videoResult.data.forEach(function(video) {
+
+    var sec =
+      data.sections.find(function(s) {
+        return s.label === video.section;
+      });
+
+    if (!sec) return;
+
+    sec.videos.push({
+      id: video.id,
+      title: video.title,
+      views: video.views,
+      url: video.video_url
+    });
+
+  });
+
+  settingsResult.data.forEach(function(setting){
+
+  if(setting.key === 'hero_video'){
+    data.hero = setting.value || '';
+  }
+
+  if(setting.key === 'calendly_url'){
+    data.calendly = setting.value || '';
+  }
+
+});
+
+  renderHero(data);
+  renderSections(data);
+  renderCalendly(data);
 }
 
+/*
 // Live update if admin is open in another tab
 window.addEventListener('storage', function(e) {
   if (e.key === 'reel_portfolio_v1') render();
 });
-window.addEventListener('portfolioUpdate', function() { render(); });
+window.addEventListener('portfolioUpdate', function() { render(); });*/
 
 // Intersection observer
 var io = new IntersectionObserver(function(entries) {

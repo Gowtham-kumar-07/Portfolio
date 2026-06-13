@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin Login</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at top,#1a1a3a 0%,#0b0b16 50%,#05050a 100%);
+  font-family:Inter,Segoe UI,sans-serif;
+  color:white;
+}
+
+.login-card{
+  width:420px;
+  padding:40px;
+  border-radius:24px;
+
+  background:rgba(255,255,255,.03);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.45);
+}
+
+.logo{
+  font-size:32px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#2563eb;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:30px;
+}
+
+.subtitle{
+  color:#94a3b8;
+  margin-bottom:24px;
+}
+
+.input{
+  width:100%;
+  height:52px;
+  padding:0 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#0f172a;
+  color:white;
+  margin-bottom:14px;
+  font-size:15px;
+}
+
+.input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+.btn{
+  width:100%;
+  height:52px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+
+  background:#2563eb;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+}
+
+.btn:hover{
+  opacity:.9;
+}
+
+.footer{
+  margin-top:18px;
+  text-align:center;
+  color:#64748b;
+  font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+  <div class="logo">Reel.</div>
+
+  <div class="badge">
+    ADMIN ACCESS
+  </div>
+
+  <div class="subtitle">
+    Sign in to manage your portfolio
+  </div>
+
+  <input
+    id="email"
+    class="input"
+    type="email"
+    placeholder="Email Address">
+
+  <input
+    id="password"
+    class="input"
+    type="password"
+    placeholder="Password">
+
+  <button
+    class="btn"
+    onclick="login()">
+      Login
+  </button>
+
+  <div class="footer">
+    Secure access powered by Supabase
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<script>
+
+async function login(){
+
+  const email =
+    document.getElementById('email').value;
+
+  const password =
+    document.getElementById('password').value;
+
+  const { error } =
+    await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  location.href = 'admin.html';
+}
+
+async function checkSession(){
+
+  const {
+    data:{session}
+  } =
+  await supabaseClient.auth.getSession();
+
+  if(session){
+    location.href='admin.html';
+  }
+}
+
+checkSession();
+
+</script>
+
+</body>
+</html>
+

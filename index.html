@@ -3,142 +3,504 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Reel Creator Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<title>Reel Creator — Premium Video Editor</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
 
-<nav>
+<!-- NOISE OVERLAY -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav id="navbar">
   <div class="nav-wrap">
     <a href="#" class="nav-logo">Reel<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#" id="nav-work-link">Work</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#cta">Contact</a></li>
+      <li><a href="#sections-wrap" id="nav-work-link" data-nav="work">Work</a></li>
+      <li><a href="#services" data-nav="services">Services</a></li>
+      <li><a href="#process" data-nav="process">Process</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#faq" data-nav="faq">FAQ</a></li>
     </ul>
     <a href="#cta" class="nav-cta calendly-link">Book a Call</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<div class="nav-drawer" id="nav-drawer">
-  <a href="#" id="nav-work-link-m" onclick="closeDrawer()">Work</a>
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <a href="#sections-wrap" id="nav-work-link-m" onclick="closeDrawer()">Work</a>
   <a href="#services" onclick="closeDrawer()">Services</a>
   <a href="#process" onclick="closeDrawer()">Process</a>
-  <a href="#cta" onclick="closeDrawer()">Contact</a>
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#faq" onclick="closeDrawer()">FAQ</a>
+  <a href="#cta" class="drawer-cta calendly-link" onclick="closeDrawer()">Book a Free Call</a>
 </div>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-inner fade-in">
-    <span class="hero-eyebrow">🎬 Video Editor &amp; Reels Creator</span>
-    <h1>Make Your Reels <em>Stop The Scroll</em> &amp; Drive Results</h1>
-    <p>Scroll-stopping short-form content crafted for growth. High-quality editing that tells your story, builds your audience, and gets people to act.</p>
-    <div class="hero-actions">
-      <a href="#sections-wrap" class="btn btn-primary">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        See My Work
-      </a>
-      <a href="#cta" class="btn btn-outline calendly-link">Book a Free Call</a>
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-wrap">
+
+    <!-- CENTERED TEXT CONTENT -->
+    <div class="hero-content fade-up">
+      <span class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Video Editor &amp; Reels Creator
+      </span>
+      <h1 class="hero-h1"><span class="hero-h1-l1">Content That<em> Stops Scrolls.</em></span><br>Starts Brands.</h1>
+      <p class="hero-sub">Cinematic short-form content engineered for growth. I turn raw footage into scroll-stopping reels that build audiences and drive real revenue.</p>
+      <div class="hero-actions">
+        <a href="#sections-wrap" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch My Work
+        </a>
+        <a href="#cta" class="btn btn-ghost calendly-link">Book a Free Call</a>
+      </div>
     </div>
-    <div class="hero-video-wrap">
-      <div class="video-shell" id="hero-shell">
-        <div class="vid-placeholder">
-          <div class="play-ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+
+    <!-- CINEMATIC WIDESCREEN PLAYER -->
+    <div class="hero-player-wrap fade-up fade-up-delay">
+      <div class="showreel-glow-bg" aria-hidden="true"></div>
+      <div class="showreel-glass-card">
+        <div class="showreel-frame" id="hero-shell">
+          <div class="vid-placeholder">
+            <div class="play-ring">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p class="vid-label">Showreel Coming Soon</p>
           </div>
-          <p>Showreel coming soon</p>
+        </div>
+      </div>
+      <!-- Left badge: Views — positioned relative to .hero-player-wrap -->
+      </div>
+
+    <!-- STATS + TRUST BAR -->
+    <div class="hero-footer fade-up">
+      <div class="hero-stats">
+        <div class="hs-item">
+          <div class="hs-val"><span class="hs-num" data-count="200"></span><span class="hs-suffix">+</span></div>
+          <span class="hs-label">Reels Delivered</span>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-val"><span class="hs-num" data-count="50">0</span><span class="hs-suffix">M+</span></div>
+          <span class="hs-label">Total Views</span>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-val"><span class="hs-num" data-count="98">0</span><span class="hs-suffix">%</span></div>
+          <span class="hs-label">Satisfaction</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats-section">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat-item fade-in"><div class="stat-number">200<span>+</span></div><div class="stat-label">Reels Delivered</div></div>
-      <div class="stat-item fade-in"><div class="stat-number">50<span>M+</span></div><div class="stat-label">Total Views</div></div>
-      <div class="stat-item fade-in"><div class="stat-number">98<span>%</span></div><div class="stat-label">Client Satisfaction</div></div>
-      <div class="stat-item fade-in"><div class="stat-number">3<span>x</span></div><div class="stat-label">Avg. Reach Growth</div></div>
-    </div>
-  </div>
-</div>
-
 <!-- DYNAMIC SECTIONS (injected by main.js) -->
 <div id="sections-wrap"></div>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" class="section-services">
   <div class="wrap">
-    <div class="section-header fade-in">
-      <div class="section-eyebrow">What I Offer</div>
-      <h2 class="section-title">Services Built for Growth</h2>
-      <p class="section-sub">Every deliverable is designed to perform — not just look good.</p>
+    <div class="split-header fade-up">
+      <div class="split-header-left">
+        <div class="section-eyebrow">What I Offer</div>
+        <h2 class="section-title">Every Frame.<br>On Purpose.</h2>
+      </div>
+      <p class="split-header-right section-sub">Every deliverable is engineered to perform — not just look good. Strategy, story, and execution in one package.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card fade-in"><div class="service-icon">🎬</div><div class="service-name">Short-Form Reels Editing</div><p class="service-desc">Scroll-stopping edits for Instagram Reels, TikTok &amp; YouTube Shorts — hooks, pacing, captions, and music all optimised for your niche.</p></div>
-      <div class="service-card fade-in"><div class="service-icon">🎞</div><div class="service-name">Long-Form to Clips</div><p class="service-desc">Transform interviews, podcasts, or webinars into punchy highlight clips that drive discovery and re-engage your audience.</p></div>
-      <div class="service-card fade-in"><div class="service-icon">🎨</div><div class="service-name">Brand Video Production</div><p class="service-desc">Polished, cinematic videos that communicate your brand identity and convert viewers into customers.</p></div>
-      <div class="service-card fade-in"><div class="service-icon">📊</div><div class="service-name">Content Strategy</div><p class="service-desc">Hook formulas, posting cadence, and format blueprints based on what's actually working in your niche right now.</p></div>
-      <div class="service-card fade-in"><div class="service-icon">✏️</div><div class="service-name">Captions &amp; Motion Text</div><p class="service-desc">Animated captions and kinetic text overlays that keep viewers watching to the end and boost accessibility.</p></div>
-      <div class="service-card fade-in"><div class="service-icon">⚡</div><div class="service-name">Rush Turnaround</div><p class="service-desc">Need it fast? 24–48 hour delivery available. Same quality, guaranteed — because opportunities don't wait.</p></div>
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 10l4.553-2.069A1 1 0 0121 8.866v6.268a1 1 0 01-1.447.9L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        </div>
+        <h3 class="service-name">Short-Form Reels Editing</h3>
+        <p class="service-desc">Scroll-stopping edits for Instagram Reels, TikTok &amp; YouTube Shorts — hooks, pacing, captions, and music all optimised for your niche.</p>
+        <span class="service-tag">Most Popular</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8h4m10 0h4M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+        </div>
+        <h3 class="service-name">Long-Form to Clips</h3>
+        <p class="service-desc">Transform interviews, podcasts, or webinars into punchy highlight clips that drive discovery and re-engage your audience.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="service-name">Brand Video Production</h3>
+        <p class="service-desc">Polished, cinematic videos that communicate your brand identity and convert viewers into customers.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="service-name">Content Strategy</h3>
+        <p class="service-desc">Hook formulas, posting cadence, and format blueprints based on what's actually working in your niche right now.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+        </div>
+        <h3 class="service-name">Captions &amp; Motion Text</h3>
+        <p class="service-desc">Animated captions and kinetic text overlays that keep viewers watching to the end and boost accessibility.</p>
+      </div>
+      <div class="service-card service-card-accent fade-up">
+        <div class="service-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="service-name">Rush Turnaround</h3>
+        <p class="service-desc">Need it fast? 24–48 hour delivery available. Same quality, guaranteed — because opportunities don't wait.</p>
+        <span class="service-tag service-tag-accent">Priority</span>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section id="process">
+<section id="process" class="section-process">
   <div class="wrap">
-    <div class="section-header fade-in">
+    <div class="section-header-center fade-up">
       <div class="section-eyebrow">How It Works</div>
-      <h2 class="section-title">Simple. Fast. Results.</h2>
-      <p class="section-sub">From raw footage to published reel — a clear, frictionless process.</p>
+      <h2 class="section-title">Simple. Fast.<br>Built for Results.</h2>
+      <p class="section-sub">From raw footage to published reel — a frictionless four-step process designed to respect your time.</p>
     </div>
-    <div class="process-inner">
-      <div class="process-item fade-in"><div class="process-num">01</div><div><div class="process-title">Discovery Call</div><p class="process-desc">We talk goals, audience, and what's worked. I build a clear brief from this.</p></div></div>
-      <div class="process-item fade-in"><div class="process-num">02</div><div><div class="process-title">Send Raw Footage</div><p class="process-desc">Drop files in a shared folder. No need to pre-edit — send what you've got.</p></div></div>
-      <div class="process-item fade-in"><div class="process-num">03</div><div><div class="process-title">Draft Delivered</div><p class="process-desc">Within 48 hours you get a polished first cut with timestamp-based feedback.</p></div></div>
-      <div class="process-item fade-in"><div class="process-num">04</div><div><div class="process-title">Revisions &amp; Export</div><p class="process-desc">Two revision rounds. Final files in all formats — ready to post.</p></div></div>
+    <div class="timeline">
+      <div class="timeline-line" aria-hidden="true"></div>
+      <div class="timeline-item fade-up">
+        <div class="tl-marker">
+          <span class="tl-num">01</span>
+        </div>
+        <div class="tl-content">
+          <h3 class="tl-title">Discovery Call</h3>
+          <p class="tl-desc">We talk goals, audience, and what's worked. I build a clear creative brief from this single conversation.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-marker">
+          <span class="tl-num">02</span>
+        </div>
+        <div class="tl-content">
+          <h3 class="tl-title">Send Raw Footage</h3>
+          <p class="tl-desc">Drop files in a shared folder. No need to pre-edit — send what you've got, I handle the rest.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-marker">
+          <span class="tl-num">03</span>
+        </div>
+        <div class="tl-content">
+          <h3 class="tl-title">Draft Delivered</h3>
+          <p class="tl-desc">Within 48 hours you receive a polished first cut with timestamp-based feedback notes ready.</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="tl-marker">
+          <span class="tl-num">04</span>
+        </div>
+        <div class="tl-content">
+          <h3 class="tl-title">Revisions &amp; Export</h3>
+          <p class="tl-desc">Two revision rounds included. Final files delivered in all formats — ready to publish instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="about-portrait">
+          <div class="portrait-ph">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(91,140,255,.4)" stroke-width="1" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+          </div>
+          <div class="portrait-glow" aria-hidden="true"></div>
+        </div>
+        <div class="software-stack">
+          <span class="stack-label">Tools I use</span>
+          <div class="stack-pills">
+            <span class="stack-pill">Premiere Pro</span>
+            <span class="stack-pill">After Effects</span>
+            <span class="stack-pill">DaVinci Resolve</span>
+            <span class="stack-pill">CapCut</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-right fade-up fade-up-delay">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">Editing Is Strategy,<br>Not Just Craft.</h2>
+        <p class="about-body">I'm a video editor specialising in short-form content that converts. I don't just cut clips — I architect experiences designed to hook, hold, and convert viewers into followers, customers, and fans.</p>
+        <p class="about-body">With over 200 reels delivered and 50M+ views generated, I understand what makes content perform across Instagram, TikTok, and YouTube Shorts at a technical and psychological level.</p>
+        <div class="about-metrics">
+          <div class="am-item">
+            <span class="am-num">4+</span>
+            <span class="am-label">Years editing</span>
+          </div>
+          <div class="am-item">
+            <span class="am-num">3×</span>
+            <span class="am-label">Avg reach growth</span>
+          </div>
+          <div class="am-item">
+            <span class="am-num">48h</span>
+            <span class="am-label">Turnaround time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-testimonials">
+  <div class="wrap">
+    <div class="section-header-center fade-up">
+      <div class="section-eyebrow">Social Proof</div>
+      <h2 class="section-title">Creators Who Grew.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testi-quote">"My reels went from 5K to 500K average views in three months. The editing quality is unreal — every cut feels intentional."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">FK</div>
+          <div>
+            <div class="testi-name">Fitness Coach</div>
+            <div class="testi-role">Instagram Creator · 280K followers</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testi-quote">"Best investment I've made in my brand. The turnaround is fast, communication is clear, and the results speak for themselves."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">BC</div>
+          <div>
+            <div class="testi-name">Brand Consultant</div>
+            <div class="testi-role">LinkedIn Creator · 95K followers</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+        <p class="testi-quote">"I was paying 3x more elsewhere and getting half the quality. Switched immediately and haven't looked back since."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">EP</div>
+          <div>
+            <div class="testi-name">E-commerce Founder</div>
+            <div class="testi-role">TikTok · 1.2M followers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section-faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="faq-left fade-up">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-title">Questions,<br>Answered.</h2>
+        <p class="section-sub">Still curious? <a href="#cta" class="faq-link calendly-link">Book a free call</a> and I'll answer everything.</p>
+      </div>
+      <div class="faq-right fade-up fade-up-delay">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does editing take?</button>
+          <div class="faq-a"><p>Standard delivery is 48 hours from footage receipt. Rush delivery (24h) is available as an add-on. Complex long-form projects may take 3–4 days.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How many revisions are included?</button>
+          <div class="faq-a"><p>Two revision rounds are included with every project. Each revision is based on clear timestamp feedback — no vague notes, no wasted cycles.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do we collaborate?</button>
+          <div class="faq-a"><p>We start with a discovery call, then you drop footage in a shared Google Drive or Dropbox folder. I deliver the draft via a private link with feedback options built in.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are your rates?</button>
+          <div class="faq-a"><p>Pricing varies by project type and volume. Book a free call to discuss your needs and get a custom quote — I don't do fixed public pricing because every creator's workflow is different.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How are final files delivered?</button>
+          <div class="faq-a"><p>Final exports are delivered via a shared drive link in all necessary formats — vertical 9:16, square 1:1, and horizontal 16:9 — all optimised for each platform.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
-<section id="cta">
-  <div class="cta-inner fade-in">
-    <div class="section-eyebrow">What Are You Waiting For?</div>
-    <h2 class="section-title">You've Seen What's Possible.<br>Are You In?</h2>
-    <p class="section-sub">Spots are limited. If you're serious about growing through short-form content, let's talk this week.</p>
-    <a href="#" class="btn btn-primary calendly-link" style="font-size:.92rem;padding:14px 34px">
-      🗓 Book a Free Call
-    </a>
+<section id="cta" class="section-cta">
+  <div class="cta-bg" aria-hidden="true">
+    <div class="cta-glow"></div>
+  </div>
+  <div class="wrap">
+    <div class="cta-inner fade-up">
+      <div class="section-eyebrow">Limited Spots Available</div>
+      <h2 class="cta-title">Ready to Make<br><em>Content That Converts?</em></h2>
+      <p class="cta-sub">I take on a limited number of clients each month to maintain quality. If you're serious about growing through short-form content, let's talk this week.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-primary btn-lg calendly-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book a Free Strategy Call
+        </a>
+      </div>
+      <div class="cta-proof">
+        <div class="proof-avatars" aria-hidden="true">
+          <span class="pa">FK</span><span class="pa">BC</span><span class="pa">EP</span>
+        </div>
+        <span class="proof-text">Joined by 50+ creators &amp; brands this year</span>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-wrap">
-    <a href="#" class="footer-logo">Reel<span>.</span></a>
-    <span class="footer-copy">© 2025 Reel Creator. All rights reserved.</span>
-    <ul class="footer-links">
-      <li><a href="#">Instagram</a></li>
-      <li><a href="#">TikTok</a></li>
-      <li><a href="#">YouTube</a></li>
-      <li><a class="calendly-link" href="#">Book a Call</a></li>
-    </ul>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">Reel<span>.</span></a>
+        <p class="footer-tagline">Premium video editing for creators and brands who want to grow.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.93a8.22 8.22 0 004.81 1.54V7.03a4.85 4.85 0 01-1.04-.34z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav-group">
+        <span class="footer-nav-heading">Navigation</span>
+        <ul class="footer-nav">
+          <li><a href="#sections-wrap">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-group">
+        <span class="footer-nav-heading">Get in Touch</span>
+        <ul class="footer-nav">
+          <li><a href="#cta" class="calendly-link">Book a Free Call</a></li>
+          <li><a href="mailto:hello@reelcreator.com">hello@reelcreator.com</a></li>
+          <li><a href="#">Instagram DM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Reel Creator. All rights reserved.</span>
+      <span class="footer-made">Crafted for creators who mean business.</span>
+    </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
-
 <script src="js/store.js"></script>
 <script src="js/embed.js"></script>
 <script src="js/main.js"></script>
+
+<script>
+/* ── Nav scroll behaviour ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── Hamburger / drawer ── */
+const ham = document.getElementById('hamburger');
+const drawer = document.getElementById('nav-drawer');
+ham.addEventListener('click', () => {
+  const open = drawer.classList.toggle('open');
+  ham.setAttribute('aria-expanded', open);
+  drawer.setAttribute('aria-hidden', !open);
+});
+function closeDrawer() {
+  drawer.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+document.addEventListener('click', e => {
+  if (!navbar.contains(e.target) && !drawer.contains(e.target)) closeDrawer();
+});
+
+/* ── Fade-up intersection observer ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(el => {
+    if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── Counter animation ── */
+function animateCount(el) {
+  const target = +el.dataset.count;
+  const dur = 1800;
+  const step = 16;
+  const inc = target / (dur / step);
+  let cur = 0;
+  const timer = setInterval(() => {
+    cur = Math.min(cur + inc, target);
+    el.textContent = Math.floor(cur);
+    if (cur >= target) clearInterval(timer);
+  }, step);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.querySelectorAll('[data-count]').forEach(animateCount);
+      counterObs.unobserve(el.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.hero-stats').forEach(el => counterObs.observe(el));
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+/* ── Active nav link on scroll ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[data-nav="${e.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => navObs.observe(s));
+</script>
 </body>
 </html>

@@ -85,18 +85,23 @@
     <div class="hero-footer fade-up">
       <div class="hero-stats">
         <div class="hs-item">
-          <div class="hs-val"><span class="hs-num" data-count="200"></span><span class="hs-suffix">+</span></div>
-          <span class="hs-label">Reels Delivered</span>
+          <div class="hs-val"><span class="hs-num" data-count="4">0</span><span class="hs-suffix">+</span></div>
+          <span class="hs-label">Years</span>
         </div>
         <div class="hs-divider"></div>
         <div class="hs-item">
-          <div class="hs-val"><span class="hs-num" data-count="50">0</span><span class="hs-suffix">M+</span></div>
-          <span class="hs-label">Total Views</span>
+          <div class="hs-val"><span class="hs-num" data-count="3">0</span><span class="hs-suffix">×</span></div>
+          <span class="hs-label">Reach</span>
         </div>
         <div class="hs-divider"></div>
         <div class="hs-item">
-          <div class="hs-val"><span class="hs-num" data-count="98">0</span><span class="hs-suffix">%</span></div>
-          <span class="hs-label">Satisfaction</span>
+          <div class="hs-val"><span class="hs-num" data-count="48">0</span><span class="hs-suffix">h</span></div>
+          <span class="hs-label">Turnaround</span>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <div class="hs-val"><span class="hs-num" data-count="200">0</span><span class="hs-suffix">+</span></div>
+          <span class="hs-label">Delivered</span>
         </div>
       </div>
     </div>
@@ -220,15 +225,16 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="about-left fade-up">
-        <div class="about-portrait">
-          <div class="portrait-ph">
+        <div class="about-portrait" id="about-portrait">
+          <div class="portrait-ph" id="about-portrait-ph">
             <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="rgba(91,140,255,.4)" stroke-width="1" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
           </div>
+          <img id="about-portrait-img" class="portrait-img" src="" alt="Profile photo" style="display:none" loading="lazy">
           <div class="portrait-glow" aria-hidden="true"></div>
         </div>
         <div class="software-stack">
           <span class="stack-label">Tools I use</span>
-          <div class="stack-pills">
+          <div class="stack-pills" id="about-tools-pills">
             <span class="stack-pill">Premiere Pro</span>
             <span class="stack-pill">After Effects</span>
             <span class="stack-pill">DaVinci Resolve</span>
@@ -237,22 +243,26 @@
         </div>
       </div>
       <div class="about-right fade-up fade-up-delay">
-        <div class="section-eyebrow">About Me</div>
-        <h2 class="section-title">Editing Is Strategy,<br>Not Just Craft.</h2>
-        <p class="about-body">I'm a video editor specialising in short-form content that converts. I don't just cut clips — I architect experiences designed to hook, hold, and convert viewers into followers, customers, and fans.</p>
-        <p class="about-body">With over 200 reels delivered and 50M+ views generated, I understand what makes content perform across Instagram, TikTok, and YouTube Shorts at a technical and psychological level.</p>
-        <div class="about-metrics">
+        <div class="section-eyebrow" id="about-badge">About Me</div>
+        <h2 class="section-title" id="about-heading">Editing Is Strategy,<br>Not Just Craft.</h2>
+        <p class="about-body" id="about-desc-1">I'm a video editor specialising in short-form content that converts. I don't just cut clips — I architect experiences designed to hook, hold, and convert viewers into followers, customers, and fans.</p>
+        <p class="about-body" id="about-desc-2">With over 200 reels delivered and 50M+ views generated, I understand what makes content perform across Instagram, TikTok, and YouTube Shorts at a technical and psychological level.</p>
+        <div class="about-metrics" id="about-metrics">
           <div class="am-item">
-            <span class="am-num">4+</span>
-            <span class="am-label">Years editing</span>
+            <span class="am-num" id="about-stat1-num">4+</span>
+            <span class="am-label" id="about-stat1-label">Years Editing</span>
           </div>
           <div class="am-item">
-            <span class="am-num">3×</span>
-            <span class="am-label">Avg reach growth</span>
+            <span class="am-num" id="about-stat2-num">50M+</span>
+            <span class="am-label" id="about-stat2-label">Total Views</span>
           </div>
           <div class="am-item">
-            <span class="am-num">48h</span>
-            <span class="am-label">Turnaround time</span>
+            <span class="am-num" id="about-stat3-num">3×</span>
+            <span class="am-label" id="about-stat3-label">Avg Reach Growth</span>
+          </div>
+          <div class="am-item">
+            <span class="am-num" id="about-stat4-num">48h</span>
+            <span class="am-label" id="about-stat4-label">Turnaround</span>
           </div>
         </div>
       </div>
@@ -267,40 +277,13 @@
       <div class="section-eyebrow">Social Proof</div>
       <h2 class="section-title">Creators Who Grew.</h2>
     </div>
-    <div class="testimonials-grid">
-      <div class="testi-card fade-up">
-        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
-        <p class="testi-quote">"My reels went from 5K to 500K average views in three months. The editing quality is unreal — every cut feels intentional."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">FK</div>
-          <div>
-            <div class="testi-name">Fitness Coach</div>
-            <div class="testi-role">Instagram Creator · 280K followers</div>
-          </div>
+    <div class="testi-carousel-wrap fade-up">
+      <div class="testi-viewport" id="testi-viewport">
+        <div class="testi-container" id="testi-container">
+          <!-- Populated from Supabase by main.js -->
         </div>
       </div>
-      <div class="testi-card fade-up">
-        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
-        <p class="testi-quote">"Best investment I've made in my brand. The turnaround is fast, communication is clear, and the results speak for themselves."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">BC</div>
-          <div>
-            <div class="testi-name">Brand Consultant</div>
-            <div class="testi-role">LinkedIn Creator · 95K followers</div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-card fade-up">
-        <div class="testi-stars" aria-label="5 stars">★★★★★</div>
-        <p class="testi-quote">"I was paying 3x more elsewhere and getting half the quality. Switched immediately and haven't looked back since."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">EP</div>
-          <div>
-            <div class="testi-name">E-commerce Founder</div>
-            <div class="testi-role">TikTok · 1.2M followers</div>
-          </div>
-        </div>
-      </div>
+      <div class="testi-dots" id="testi-dots" role="tablist" aria-label="Testimonial navigation"></div>
     </div>
   </div>
 </section>
@@ -411,6 +394,7 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.3.0/embla-carousel.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script src="js/store.js"></script>
@@ -502,5 +486,12 @@ const navObs = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => navObs.observe(s));
 </script>
+
+<!-- VIDEO MODAL -->
+
+<div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <button id="modal-close-btn" class="modal-close" aria-label="Close video">&#x2715;</button>
+  <div class="modal-player"></div>
+</div>
 </body>
 </html>

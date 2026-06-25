@@ -11,14 +11,16 @@
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <div style="display:flex;align-items:center">
+  <div class="topbar-left">
     <span class="topbar-logo">Reel<span>.</span></span>
     <span class="topbar-badge">Admin</span>
   </div>
   <div class="topbar-right">
-    <button class="btn btn-green" onclick="addSection()">＋ Add Section</button>
-    <a class="btn btn-outline" href="index.html" target="_blank">↗ View Live Site</a>
-    <button class="btn btn-danger" onclick="logout()">⎋ Logout </button>
+    <button class="btn btn-green topbar-add" onclick="addSection()">＋ Add Section</button>
+    <div class="topbar-secondary">
+      <a class="btn btn-outline" href="index.html" target="_blank">↗ View Site</a>
+      <button class="btn btn-danger" onclick="logout()">⎋ Logout</button>
+    </div>
   </div>
 </div>
 
@@ -72,10 +74,123 @@
     <div id="sections-list"></div>
   </div>
 
+  <!-- ABOUT SECTION -->
+  <div class="block" id="about-adm-block">
+    <div class="block-title">👤 About Section <span class="badge">Auto-Live</span></div>
+
+    <!-- Profile Photo -->
+    <div class="about-adm-sub">
+      <div class="about-adm-sub-title">📷 Profile Photo</div>
+      <div class="about-adm-photo-row">
+        <div class="about-adm-portrait" id="adm-portrait-prev">
+          <div class="a-ph">No photo yet</div>
+        </div>
+        <div class="ctrl-stack">
+          <p class="ctrl-label" style="line-height:1.6;margin-bottom:10px">Portrait shown in the About section.<br>Recommended: 3:4 ratio, min 600×800px.</p>
+          <div class="ctrl-row">
+            <button class="btn btn-primary" onclick="uploadAboutPhoto()">📁 Upload Photo</button>
+            <button class="btn btn-outline" onclick="clearAboutPhoto()">✕ Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-adm-divider"></div>
+
+    <!-- Content -->
+    <div class="about-adm-sub">
+      <div class="about-adm-sub-title">📝 About Content</div>
+      <div class="about-adm-content-grid">
+        <div>
+          <div class="ctrl-label">Section Badge</div>
+          <input class="a-input" id="about-adm-badge" placeholder="About Me">
+        </div>
+        <div>
+          <div class="ctrl-label">Heading</div>
+          <input class="a-input" id="about-adm-heading" placeholder="Editing Is Strategy, Not Just Craft.">
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="ctrl-label">Paragraph 1</div>
+          <textarea class="a-field" id="about-adm-desc1" rows="3" placeholder="First paragraph about your background…"></textarea>
+        </div>
+        <div style="grid-column:1/-1">
+          <div class="ctrl-label">Paragraph 2</div>
+          <textarea class="a-field" id="about-adm-desc2" rows="3" placeholder="Second paragraph with achievements or expertise…"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-primary" onclick="saveAboutContent()">Save Content</button>
+      </div>
+    </div>
+
+    <div class="about-adm-divider"></div>
+
+    <!-- Stats -->
+    <div class="about-adm-sub">
+      <div class="about-adm-sub-title">📊 Statistics</div>
+      <div class="about-adm-stats-grid">
+        <div class="about-adm-stat">
+          <div class="ctrl-label">Number</div>
+          <input class="a-field" id="about-adm-stat1-num" placeholder="4+">
+          <div class="ctrl-label" style="margin-top:6px">Label</div>
+          <input class="a-field" id="about-adm-stat1-lbl" placeholder="Years Editing">
+        </div>
+        <div class="about-adm-stat">
+          <div class="ctrl-label">Number</div>
+          <input class="a-field" id="about-adm-stat2-num" placeholder="50M+">
+          <div class="ctrl-label" style="margin-top:6px">Label</div>
+          <input class="a-field" id="about-adm-stat2-lbl" placeholder="Total Views">
+        </div>
+        <div class="about-adm-stat">
+          <div class="ctrl-label">Number</div>
+          <input class="a-field" id="about-adm-stat3-num" placeholder="3×">
+          <div class="ctrl-label" style="margin-top:6px">Label</div>
+          <input class="a-field" id="about-adm-stat3-lbl" placeholder="Avg Reach Growth">
+        </div>
+        <div class="about-adm-stat">
+          <div class="ctrl-label">Number</div>
+          <input class="a-field" id="about-adm-stat4-num" placeholder="48h">
+          <div class="ctrl-label" style="margin-top:6px">Label</div>
+          <input class="a-field" id="about-adm-stat4-lbl" placeholder="Turnaround">
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" onclick="saveAboutStats()">Save Stats</button>
+      </div>
+    </div>
+
+    <div class="about-adm-divider"></div>
+
+    <!-- Tools -->
+    <div class="about-adm-sub" style="padding-bottom:0">
+      <div class="about-adm-sub-title" style="display:flex;justify-content:space-between;align-items:center">
+        <span>🛠 Tools I Use</span>
+        <button class="btn btn-green" onclick="addAboutTool()">＋ Add Tool</button>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:12px">Displayed as pills on the public site. Drag <strong>⠿</strong> to reorder.</p>
+      <div id="about-tools-list"></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="block">
+    <div class="block-title" style="justify-content:space-between">
+      <span>⭐ Testimonials <span class="badge">Auto-Live</span></span>
+      <button class="btn btn-green" onclick="addTestimonial()">＋ Add</button>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px">
+      Client reviews shown in the carousel on the public site. Drag <strong>⠿</strong> to reorder. Toggle to show or hide individual testimonials.
+    </p>
+    <div id="testi-list"></div>
+  </div>
+
 </div>
 
 <div id="toast" class="toast"></div>
 
+<div class="sticky-save" id="sticky-save-bar">
+  <button class="btn btn-primary sticky-save-btn" onclick="onStickySave()">✓ Save Changes</button>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
